@@ -1,0 +1,267 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="./Css/all.min.css" />
+    <link rel="stylesheet" href="./Css/bootstrap.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Exo:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    />
+
+    <link rel="stylesheet" href="./Css/index_style.css" />
+    <link rel="stylesheet" href="./Css/index_media.css" />
+  </head>
+  <body>
+    <section
+      class="py-2 border-bottom border-secondary border-opacity-50 shadow border-1"
+    >
+      <div class="container">
+        <nav class="navbar navbar-expand-lg">
+          <div
+            class="container-fluid d-inline-flex align-items-center justify-content-between position-relative"
+          >
+            <a class="navbar-brand d-flex align-items-center" href="#">
+              <div class="col-3 mx-auto">
+                <div class="bg-main-color rp-2 py-3 rounded-4 text-center">
+                  <i class="fa-solid fa-address-book fs-4 text-light"></i>
+                </div>
+              </div>
+              <div class="ms-2">
+                <h4 class="m-0 p-0 fw-bold">
+                  Contact<span class="main-color">Hub</span>
+                </h4>
+                <p class="text-secondary fs-6 m-0 p-0">Smart Contact Manager</p>
+              </div>
+            </a>
+
+            <div
+              class="collapse navbar-collapse text-dark text-opacity-75 position-absolute nav-right-section"
+              id="navbarSupportedContent"
+            >
+              <div class="d-flex gap-3 align-items-center ms-auto">
+                <div>
+                  <button
+                    type="button"
+                    class="fw-semibold fs-25 bg-main-color py-2 px-3 border-0 rounded-3 fs-6 text-light"
+                    data-bs-toggle="modal"
+                    data-bs-target="#myModal"
+                    on
+                  >
+                    <i class="fa-solid fa-plus"></i>Add Contact
+                  </button>
+                </div>
+                <div class="d-flex gap-3 nav-icons">
+                  <i class="fa-solid fa-bell fs-5"></i>
+                  <i class="fa-solid fa-gear fs-5 icon"></i>
+                </div>
+                <div class="profile-photo">
+                  <img class="rounded-3" src="./Images/avatar-4.jpg" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </section>
+    <section id="main" class="my-5">
+      <div class="container">
+        <div class="row" id="TotalData"></div>
+        <div class="row my-5">
+          <div class="col-lg-9">
+            <h3 class="fw-bold">All Contacts</h3>
+            <p class="text-dark text-opacity-50">
+              Manage and organize your 3 contacts
+            </p>
+            <div class="mb-3">
+              <input
+                type="text"
+                class="form-control px-3 py-2 bg-white"
+                id="searchInput"
+                placeholder="Search by name, phone, or email..."
+                oninput="searchFun()"
+              />
+            </div>
+            <div class="container-fluid">
+              <div class="row row-gap-2" id="Contacts"></div>
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <div
+              class="border border-dark border-1 border-opacity-25 shadow rounded-4 p-3"
+            >
+              <div
+                class="d-inline-flex align-content-center py-3 ps-3 gap-2 w-100 bg-warning-subtle mb-2"
+              >
+                <div class="text-center mt-2">
+                  <i
+                    class="fa-solid fa-star text-light bg-warning ps-2 pe-4 py-3 text-center rounded-3 fs-25"
+                  ></i>
+                </div>
+                <div class="">
+                  <h6 class="text-dark text-opacity-50 fs-25">Favorites</h6>
+                  <p class="fs-25">Quick access to starred contacts</p>
+                </div>
+              </div>
+              <div class="row row-gap-3">
+                <div class="col-10" id="favouriteSide">
+                  <div
+                    class="bg-blue-name px-1 m-2 text-center rounded-2 text-light d-flex align-items-center"
+                  >
+                    <h6 class="text-center">RM</h6>
+                  </div>
+
+                  <div>
+                    <p>${listOfContact[i].ContactName}</p>
+                    <div class="d-flex gap-2">
+                      <div class="bg-primary-subtle p-2 rounded-2">
+                        <i class="fa-solid fa-phone text-primary"></i>
+                      </div>
+                      <p class="text-dark text-opacity-50">
+                        ${listOfContact[i].ContactNumber}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="PopUPNewData">
+      <div
+        class="modal fade"
+        id="myModal"
+        tabindex="-1"
+        aria-labelledby="exampleModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h1 class="modal-title fs-5" id="exampleModalLabel">
+                Add New Contact
+              </h1>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body position-relative">
+              <form>
+                <label for="fName">Full Name</label>
+                <input
+                  id="fName"
+                  type="text"
+                  required
+                  placeholder="Enter Full Name"
+                  class="form-control"
+                />
+                <label for="phNumber">Phone Number </label>
+                <input
+                  id="phNumber"
+                  type="number"
+                  required
+                  placeholder="e.g., 01012345678"
+                  class="form-control"
+                />
+                <label for="Email">Email Address </label>
+                <input
+                  id="Email"
+                  type="email"
+                  required
+                  placeholder="name@example.com"
+                  class="form-control"
+                />
+                <label for="user-address">Address </label>
+                <input
+                  id="user-address"
+                  type="text"
+                  required
+                  placeholder="Enter address"
+                  class="form-control"
+                />
+                <label for="group">Group </label>
+                <select id="contactGroup" class="form-control">
+                  <option value="">Select a group</option>
+                  <option value="family">Family</option>
+                  <option value="friends">Friends</option>
+                  <option value="work">Work</option>
+                  <option value="school">School</option>
+                  <option value="other">Other</option>
+                </select>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1.5"
+                    >Notes</label
+                  >
+                  <textarea
+                    id="contactNotes"
+                    rows="2"
+                    placeholder="Add notes about this contact"
+                    class="form-control"
+                  ></textarea>
+                </div>
+
+                <div class="flex flex-wrap gap-4 py-2">
+                  <label class="">
+                    <input type="checkbox" id="contactFavorite" class="" />
+                    <span class="">
+                      <i class="fa-solid fa-star text-warning"></i>Favorite
+                    </span>
+                  </label>
+                  <label class="">
+                    <input type="checkbox" id="contactEmergency" class="" />
+                    <span class="">
+                      <i class="fa-solid fa-heart-pulse text-danger"></i
+                      >Emergency
+                    </span>
+                  </label>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer justify-content-center flex-nowrap">
+              <button
+                type="button"
+                class="btn bg-secondary bg-opacity-25 text-center w-50"
+                data-bs-dismiss="modal"
+              >
+                Close
+              </button>
+              <button
+                id="btn-add"
+                type="button"
+                class="btn bg-main-color text-light text-center w-50"
+                onclick="addContact()"
+                data-bs-dismiss="modal"
+              >
+                <i class="fa-solid fa-check"></i> Save changes
+              </button>
+
+              <button
+                id="btn-update"
+                type="button"
+                class="btn bg-main-color text-light text-center w-50"
+                onclick="updateData()"
+                data-bs-dismiss="modal"
+              >
+                <i class="fa-solid fa-check"></i> Update
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="./Js/bootstrap.bundle.min.js"></script>
+    <script src="./Js/main.js"></script>
+  </body>
+</html>

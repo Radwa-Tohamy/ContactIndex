@@ -1,0 +1,115 @@
+:root {
+  --main-linear-color: linear-gradient(
+    90deg,
+    rgba(126, 36, 254, 1) 0%,
+    rgba(85, 56, 247, 1) 50%
+  ) !important;
+}
+.bg-main-color {
+  background-image: var(--main-linear-color) !important;
+}
+.main-color {
+  color: rgb(127, 34, 254);
+}
+
+.fs-25 {
+  font-size: 25px !important;
+}
+.nav-icons {
+  display: none !important;
+}
+.profile-photo {
+  width: 20%;
+}
+.profile-photo img {
+  width: 70px;
+}
+.collapse:not(.show) {
+  display: inline-flex;
+}
+.nav-right-section {
+  top: 5px !important;
+  right: 5px !important;
+}
+
+input::placeholder {
+  font-style: italic;
+  opacity: 0.5;
+}
+#main {
+  background-color: rgb(248, 250, 252);
+}
+.bg-blue-name {
+  background-image: linear-gradient(
+    90deg,
+    rgba(0, 173, 225, 1) 0%,
+    rgba(0, 128, 242, 1) 50%
+  ) !important;
+}
+
+.fs-15 {
+  font-size: 12px;
+}
+.icon-up {
+  top: -5px;
+  left: 45px;
+}
+.icon-down {
+  bottom: -5px;
+  left: 45px;
+}
+#photoInput {
+  display: none;
+}
+#contactNotes{
+  resize: none;
+}
+.delete-icon{
+  transition: 0.5s;
+  -webkit-transition: 0.5s;
+  -moz-transition: 0.5s;
+  -ms-transition: 0.5s;
+  -o-transition: 0.5s;
+}
+.delete-icon:hover{
+  color: red !important;
+  background-color: rgb(255,241,242) !important;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+  text-align: center;
+  transform: none;
+  -webkit-transform: none;
+  -moz-transform: none;
+  -ms-transform: none;
+  -o-transform: none;
+}
+
+
+.Edit-icon{
+  transition: 0.5s;
+  -webkit-transition: 0.5s;
+  -moz-transition: 0.5s;
+  -ms-transition: 0.5s;
+  -o-transition: 0.5s;
+}
+.Edit-icon:hover{
+  color: blue !important;
+  background-color: rgb(255,241,242) !important;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+  text-align: center;
+  transform: none;
+  -webkit-transform: none;
+  -moz-transform: none;
+  -ms-transform: none;
+  -o-transform: none;
+}
+#btn-update{
+  display: none;
+}

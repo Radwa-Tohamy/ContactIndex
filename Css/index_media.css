@@ -1,0 +1,18 @@
+@media screen and (min-width: 1280px) {
+    .fs-25{
+    font-size: 15px !important;
+}
+.profile-photo{
+  width: 10%;
+}
+.profile-photo img{
+  width: 40px;
+}
+.nav-icons{
+    display: inline-flex !important;
+}
+.nav-right-section{
+top: 5px !important;
+    right: 50px !important;
+}
+}
